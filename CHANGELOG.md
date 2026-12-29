@@ -19,6 +19,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   `Test (macos-26-intel, Node 22)`. Switch back to `macos-latest` once
   GitHub's arm64 capacity recovers.
 
+### Security
+
+- Dependency refresh to clear every open npm advisory: `vite` (critical),
+  `parse5` (high), `cross-spawn` (high), `semver`, `fast-uri`, `minimatch` and
+  `@vitest/mocker` (via `vitest` 5.1.2). `npm audit` now reports zero
+  vulnerabilities, so the CI dependency audit is green again.
+
+### Changed
+
+- `SECURITY.md` now lists the 0.3.x release line as the supported version.
+
 ## [0.3.1] — 2026-09-18
 
 ### Fixed
