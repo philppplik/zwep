@@ -7,6 +7,18 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **macOS CI jobs never ran.** GitHub's arm64 macOS runners have been short of
+  capacity since November 2026: a `macos-latest` job sat ~15 minutes in the
+  queue and was then cancelled without a runner ever being assigned, so no
+  pull request could show a green macOS check. The macOS leg of the test
+  matrix now runs on `macos-26-intel`, which has its own runner pool — still a
+  real macOS, so path, signal and process-spawn coverage is preserved. The
+  branch protection required check follows the label and was updated to
+  `Test (macos-26-intel, Node 22)`. Switch back to `macos-latest` once
+  GitHub's arm64 capacity recovers.
+
 ## [0.3.1] — 2026-09-18
 
 ### Fixed
